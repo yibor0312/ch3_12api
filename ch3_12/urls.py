@@ -30,5 +30,7 @@ urlpatterns = [
     # web api
     path('getAllItems/',views.getAllItems,name='getAllItems'),
     path('getItems/<int:id>',views.getItems,name='getItems'),
+    path('createItem/',views.createItem,name='createItem'),
+    path('updateItem/<int:id>/',views.updateItem,name='updateItem'),
 
 ]

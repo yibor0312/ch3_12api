@@ -160,5 +160,26 @@ def delete(request, id):
 
 
 
+from django.http import JsonResponse
+def getAllItems(request):
+    resultObject = students.objects.all().order_by('cid')
+    resultList = list(resultObject.values())
+    # print(type(resultList))
+    # for item in resultList:
+    #     print(type(item))
 
-    
+
+
+
+    # return HttpResponse("Hello")
+    return JsonResponse(resultList,safe=False)
+
+def getItems(request,id):
+    try:
+        obj=students.objects.get(cid=id)
+        reslutDict=model_to_dict(obj)
+        print(model_to_dict(obj))
+        # return HttpResponse("Hello")
+        return JsonResponse(reslutDict,safe=False)
+    except:
+        return HttpResponse({"error":"Item not found"},status=404)
